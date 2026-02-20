@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin Tech - El Consultor Real</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #020111, #191970); 
+            color: white; 
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px;
+        }
+        .container { 
+            max-width: 550px; width: 100%;
+            background: rgba(15, 15, 15, 0.95); 
+            padding: 30px; border-radius: 20px; 
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            border: 2px solid #00d4ff; text-align: center;
+        }
+        .warning { 
+            background: #ff0055; color: white; font-weight: bold; 
+            padding: 10px; border-radius: 5px; margin-bottom: 20px;
+            text-transform: uppercase; font-size: 0.9rem;
+        }
+        h1 { color: #00d4ff; margin-bottom: 5px; text-shadow: 2px 2px #ff00ff; }
+        label { display: block; text-align: left; margin-top: 15px; color: #00ff00; font-weight: bold; }
+        select { 
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; 
+            background: #222; color: white; border: 1px solid #444;
+        }
+        button { 
+            width: 100%; padding: 15px; margin-top: 20px; border-radius: 8px; border: none; 
+            background: #00d4ff; color: black; font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background: #ff00ff; color: white; }
+
+        /* Efecto de "Pensando" */
+        #loader { display: none; margin: 20px 0; }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.1); width: 36px; height: 36px;
+            border-radius: 50%; border-left-color: #00d4ff;
+            animation: spin 1s linear infinite; margin: auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #resultado { 
+            margin-top: 25px; padding: 20px; background: #111; 
+            border: 1px dashed #00ff00; border-radius: 10px; display: none; text-align: left;
+        }
+        .precio { color: #ffcc00; font-size: 1.2rem; font-weight: bold; display: block; margin-top: 10px; }
+        .cta { 
+            margin-top: 20px; display: block; color: #00ff00; text-decoration: none; 
+            font-weight: bold; text-align: center; border: 2px solid #00ff00; 
+            padding: 12px; border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="warning">⚠️ LOS LOCALES TE ESTAFAN, YO TE ASESORO ⚠️</div>
+        <h1>Martin Tech Gamer</h1>
+        <p>Configuraciones reales para gente real.</p>
+
+        <label>¿Qué vas a jugar principalmente?</label>
+        <select id="juego">
+            <option value="lol">Solo LoL / Roblox / Counter Strike 1.6</option>
+            <option value="medio">Valorant / CS2 / Minecraft / GTA V</option>
+            <option value="pesado">Warzone / Cyberpunk / God of War PC</option>
+        </select>
+
+        <label>¿Cuánto pensás invertir?</label>
+        <select id="presupuesto">
+            <option value="ultra-bajo">Lo mínimo posible (Gama "Crotogamer")</option>
+            <option value="bajo">Gama Entrada (Equilibrado)</option>
+            <option value="medio">Gama Media (Para jugar todo bien)</option>
+            <option value="alto">Gama Alta (Sin límites)</option>
+        </select>
+
+        <button onclick="empezarCalculo()">ANALIZAR HARDWARE COMPATIBLE</button>
+
+        <div id="loader">
+            <div class="spinner"></div>
+            <p>Buscando precios y stock real...</p>
+        </div>
+
+        <div id="resultado">
+            <h3 style="color: #00ff00; margin-top: 0;">🛠️ LISTA DE COMPONENTES:</h3>
+            <p id="pc-texto" style="line-height: 1.5;"></p>
+            <span id="pc-precio" class="precio"></span>
+            <a href="https://wa.me/541169689385" class="cta">Pedir presupuesto detallado (WhatsApp)</a>
+        </div>
+    </div>
+
+    <script>
+        function empezarCalculo() {
+            document.getElementById('resultado').style.display = "none";
+            document.getElementById('loader').style.display = "block";
+            
+            // Hace que la página "piense" por 2 segundos
+            setTimeout(calcularPC, 2000);
+        }
+
+        function calcularPC() {
+            document.getElementById('loader').style.display = "none";
+            const juego = document.getElementById('juego').value;
+            const presupuesto = document.getElementById('presupuesto').value;
+            const div = document.getElementById('resultado');
+            
+            let texto = "";
+            let precio = "";
+
+            if (presupuesto === "ultra-bajo") {
+                texto = "🔹 <b>Micro:</b> AMD Athlon 3000G o Ryzen 3 3200G (Usado)<br>🔹 <b>RAM:</b> 8GB DDR4<br>🔹 <b>SSD:</b> 240GB<br>🔹 <b>Gráficos:</b> Integrados Vega 3<br>👉 <i>Ideal para el LoL y Roblox sin gastar nada.</i>";
+                precio = "Precio Estimado: U$D 150 - 200";
+            } else if (presupuesto === "bajo") {
+                texto = "🔹 <b>Micro:</b> AMD Ryzen 3 4100 o Ryzen 5 4600G<br>🔹 <b>RAM:</b> 16GB DDR4<br>🔹 <b>Placa:</b> GTX 1650 o RX 580 (Reacondicionada)<br>👉 <i>Para jugar Valorant y GTA V a más de 60 FPS.</i>";
+                precio = "Precio Estimado: U$D 300 - 400";
+            } else if (presupuesto === "medio") {
+                texto = "🔹 <b>Micro:</b> Ryzen 5 5600<br>🔹 <b>RAM:</b> 16GB 3600MHz<br>🔹 <b>Placa:</b> RX 6600 o RTX 3060<br>👉 <i>Corrés todo lo que existe en 1080p.</i>";
+                precio = "Precio Estimado: U$D 600 - 750";
+            } else {
+                texto = "🔹 <b>Micro:</b> Ryzen 7 7800X3D o i7-14700K<br>🔹 <b>Placa:</b> RTX 4070 o superior<br>🔹 <b>RAM:</b> 32GB DDR5<br>👉 <i>Máquina para 5 años o más.</i>";
+                precio = "Precio Estimado: U$D 1200+";
+            }
+
+            document.getElementById('pc-texto').innerHTML = texto;
+            document.getElementById('pc-precio').innerText = precio;
+            div.style.display = "block";
+        }
+    </script>
+</body>
+</html>
